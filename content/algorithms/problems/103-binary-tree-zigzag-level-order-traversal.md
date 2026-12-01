@@ -94,6 +94,18 @@ public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
 }
 ```
 
+## 反转型实现 + JDK21 API 卫生（查漏 5/18）
+
+```
+199 分层锚原样 + "收集整层→偶数层（height 从 1 计，0 起口径换算）Collections.reverse"
+用户选型正确并自评："BFS 加翻转比较简单"——反转型优于头插型：
+  add(0,val) 是 O(n) 逐次头插（整体仍 O(n²/层)？不——每层 n/2 次 O(n) 头插=O(n²/4)层内，
+  但常数远小于 Collections.reverse 的一次 O(n/2) 交换 + 逻辑直白
+用户实录：l.reversed() 是 JDK21 SequencedCollection 新 API——骨架 JDK8 口径不过；
+  换 Collections.reverse(l)（1998 年就有）→ lint JDK8_TABOOS 拦截生效第 2 例（394 ASCII 后）
+层数口径：height 从 1 计（用户版）vs level 从 0 计（参考版）——判奇偶换算即可，无对错
+```
+
 ## 复杂度
 
 - **时间**：O(n) — 每个节点访问一次，反转操作每层最多 O(n) 总 O(n)
