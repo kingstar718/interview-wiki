@@ -1,87 +1,87 @@
-import java.util.Arrays;
-
 /**
  * LeetCode 136: 只出现一次的数字 (Single Number)
  * https://leetcode.cn/problems/single-number/
  *
  * <p>═══════════════════════════════════════════════════════════════════
- * <p>【完整题面·自足】（二阶段 Hot100 验收 5/50——异或自反）
+ * <p>【完整题面·自足】（三阶段·查漏 15/18·CodeTop 频次 45）
  *
  * <p>■ 题目描述
- *   给一个**非空**整数数组，除某个元素只出现一次外，**其余每个元素都恰出现两次**。
- *   找出那个只出现一次的元素。要求线性 O(n) 时间、**不使用额外空间**（进阶）。
+ *   非空数组，除某个元素只出现**一次**外，其余都出现**两次**。
+ *   找出那个只出现一次的元素。
+ *   **要求：线性时间 O(n)，常数空间 O(1)**（不许额外哈希表/排序）。
  *
  * <p>■ 输入输出（约束）
- *   输入：int[] nums（1 ≤ length ≤ 3×10^4；每个元素出现 1 次或 2 次；-3×10^4 ≤ nums[i] ≤ 3×10^4）
- *   输出：int（只出现一次的那个数）
+ *   输入：int[] nums（1 ≤ len ≤ 3*10^4；-3*10^4 ≤ val ≤ 3*10^4）
+ *   输出：int
  *
  * <p>■ 示例逐条
  * <pre>
- * nums=[2,2,1] → 1
- * nums=[4,1,2,1,2] → 4（1 和 2 各两次，4 单飞）
- * nums=[1] → 1（单元素）
- * nums=[-1,-1,-2] → -2（负数照样配对——异或按位操作与符号无关）
- * nums=[0,0,5] → 5（0 与 0 配对归零）
- * nums=[7,3,7,5,5] → 3（乱序——异或满足交换律，顺序不影响）
+ * [2,2,1] → 1
+ * [4,1,2,1,2] → 4
+ * [1] → 1（单元素）
+ * [0,0,7] → 7（含 0）
+ * [-3,-3,-9] → -9（负数）
+ * [5,5,3,3,8,8,9,9,-1] → -1（多对+尾部）
  * </pre>
  *
  * <p>═════════════════════════════════════════════════════════════════════
  *
- * <p>【难度】Easy（页频 ★★★★· Hot100）
- * <p>【标签】位运算 · 哈希表
- * <p>【题型】异或自反：a⊕a=0、a⊕0=a、交换律结合律 → 全员异或一遍，成对的抵消，单飞者留底
- * <p>【考点】异或三律（自反/恒等/交换结合）；为什么 Hashset 计数解"额外空间"输给位运算；
- * <p>　　　　负数与 0 的配对同样成立（按位运算无符号概念）
- * <p>【关联】P169（摩尔投票——同族"找多数/独苗"）；P260 只出现一次III（两个单飞的进阶——未收）
+ * <p>【难度】Easy（页频 ★★★★·全厂）
+ * <p>【标签】位运算 · 异或
+ * <p>【题型】异或消灭律：a^a=0、a^0=a、异或满足交换/结合——
+ * <p>　　全数组异或一遍：成对的互相消灭，剩独苗
+ * <p>【考点】为什么不能用哈希/排序（题面 O(1) 空间红线）；
+ * <p>　　　　异或三律；负数在异或下的正确性（补码按位，天然无符号化）
+ * <p>【关联】P137（只出现一次 II——其余三次）；P260（只出现一次 III——两个独苗）
  *
  * <p>LCS 签名：singleNumber(int[] nums)。
  */
 public class P136SingleNumber {
 
-    /** 你的实现（异或自反：全员异或，配对归零，单飞留底）。 */
+    /** 你的实现（异或消灭律：v^=v 归零、成对相消、独苗保留；初值 0 是恒等元）。 */
     public int singleNumber(int[] nums) {
-        int res = 0;
+        int v = 0;
         for (int i : nums) {
-            res ^= i;
+            v = i ^ v;
         }
-        return res;
+        return v;
     }
 
     public static void main(String[] args) {
         P136SingleNumber solver = new P136SingleNumber();
 
-        run(solver, new int[]{2, 2, 1}, "官方例1 → 1");
-        run(solver, new int[]{4, 1, 2, 1, 2}, "官方例2 → 4");
+        run(solver, new int[]{2,2,1}, "官方例1 → 1");
+        run(solver, new int[]{4,1,2,1,2}, "官方例2 → 4");
         run(solver, new int[]{1}, "单元素 → 1");
-        run(solver, new int[]{-1, -1, -2}, "负数 → -2");
-        run(solver, new int[]{0, 0, 5}, "0 配对 → 5");
-        run(solver, new int[]{7, 3, 7, 5, 5}, "乱序 → 3");
+        run(solver, new int[]{0,0,7}, "含零 → 7");
+        run(solver, new int[]{-3,-3,-9}, "负数 → -9");
+        run(solver, new int[]{5,5,3,3,8,8,9,9,-1}, "多对+尾部 → -1");
     }
 
     // ---------- 测试辅助（提交 LeetCode 时删除） ----------
 
-    /** 独立暴力参考：Map 计数后取 count==1 的键——机制与异或位运算完全不同。 */
+    /** 独立暴力参考：统计每个值出现次数（HashMap，机制独立）。 */
     private static int bruteForce(int[] nums) {
         java.util.Map<Integer, Integer> cnt = new java.util.HashMap<>();
-        for (int n : nums) cnt.merge(n, 1, Integer::sum);
+        for (int v : nums) cnt.merge(v, 1, Integer::sum);
         for (java.util.Map.Entry<Integer, Integer> e : cnt.entrySet()) {
             if (e.getValue() == 1) return e.getKey();
         }
-        throw new IllegalStateException("无单飞元素");
+        throw new IllegalStateException("无独苗");
     }
 
     private static void run(P136SingleNumber solver, int[] nums, String label) {
         try {
-            int got = solver.singleNumber(Arrays.copyOf(nums, nums.length));
             int want = bruteForce(nums);
+            int got = solver.singleNumber(nums);
             boolean ok = got == want;
 
-            System.out.printf("[%s] %-20s nums=%-30s | 参考=%d 实得=%d%n",
-                    ok ? "PASS" : "FAIL", label, Arrays.toString(nums), want, got);
+            System.out.printf("[%s] %-16s | 参考=%d 实得=%d%n",
+                    ok ? "PASS" : "FAIL", label, want, got);
         } catch (UnsupportedOperationException e) {
-            System.out.printf("[FAIL] %-20s nums=%-30s | TODO 未实现%n", label, Arrays.toString(nums));
+            System.out.printf("[FAIL] %-16s | TODO 未实现%n", label);
         } catch (Exception e) {
-            System.out.printf("[FAIL] %-20s nums=%-30s | 异常: %s%n", label, Arrays.toString(nums), e);
+            System.out.printf("[FAIL] %-16s | 异常: %s%n", label, e);
         }
     }
 }
