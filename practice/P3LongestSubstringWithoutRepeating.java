@@ -1,3 +1,6 @@
+import java.util.HashSet;
+import java.util.Set;
+
 /**
  * LeetCode 3: 无重复字符的最长子串 (Longest Substring Without Repeating Characters)
  * https://leetcode.cn/problems/longest-substring-without-repeating-characters/
@@ -32,9 +35,22 @@
  */
 public class P3LongestSubstringWithoutRepeating {
 
-    // TODO: 实现 3（二刷重做位——原实现见 git 历史）
+    /** 你的实现（Set 存在性 + while 收缩；二刷一次成型——错题本卡点已内化，
+     *  复习时卡在"为什么移除 left 的字符"——窗口语义问答已补）。 */
     public int lengthOfLongestSubstring(String s) {
-        throw new UnsupportedOperationException("TODO: 待实现");
+        Set<Character> has = new HashSet<>();
+        int left = 0;
+        int ans = 0;
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            while (has.contains(c)) {
+                has.remove(s.charAt(left));
+                left++;
+            }
+            has.add(c);
+            ans = Math.max(ans, i - left + 1);
+        }
+        return ans;
     }
 
     public static void main(String[] args) {
