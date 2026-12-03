@@ -36,8 +36,14 @@ import java.util.List;
  * <p>　　　　对撞单调性（排序保证两数之和的单调方向）；去重边界（l<r 守卫防越界）
  * <p>【关联】P1 两数之和（有序版内核）；P167 两数之和II（对撞原型）；P18 四数之和（套娃加一层）
  *
- * <p>LCS 签名：    // TODO: 实现 15（二刷重做位——原实现见 git 历史）
-    public threeSum(int[] nums)
+ * <p>LCS 签名：threeSum(int[] nums)。
+ */
+public class P15ThreeSum {
+
+    /** 你的实现（排序+固定 i+对撞；i 跳重 + 命中后双侧跳重——三层去重对账）。
+     *  注：nums[i]>0 剪枝可选（纯性能，正确性靠去重层）。 */
+    // TODO: 实现 15（二刷重做位——原实现见 git 历史）
+    public List<List<Integer>> threeSum(int[] nums) {
         throw new UnsupportedOperationException("TODO: 待实现");
     }
 

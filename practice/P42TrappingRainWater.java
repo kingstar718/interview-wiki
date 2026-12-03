@@ -40,8 +40,13 @@ import java.util.Deque;
  * <p>　　　　双指针"矮侧先行"的正确性（水不高于短边——对侧再高也由本侧 max 决定）
  * <p>【关联】P739/496（单调栈三题前两空）；P84（柱状图最大矩形——同族延伸被砍）；P11 盛水容器（双指针同族不同题）
  *
- * <p>LCS 签名：    // TODO: 实现 42（二刷重做位——原实现见 git 历史）
-    public trap(int[] height)
+ * <p>LCS 签名：trap(int[] height)。
+ */
+public class P42TrappingRainWater {
+
+    /** 你的实现（双指针流：矮侧先行——leftMax<rightMax 时左格水位已锁死）。 */
+    // TODO: 实现 42（二刷重做位——原实现见 git 历史）
+    public int trap(int[] height) {
         throw new UnsupportedOperationException("TODO: 待实现");
     }
 

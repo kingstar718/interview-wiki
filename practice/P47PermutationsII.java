@@ -20,8 +20,8 @@ import java.util.List;
 public class P47PermutationsII {
 
     /** 你的实现（v1：i>1、used 整盘重置、start 计数层号——3 处问题待修）。 */
-    public List<List<Integer>>     // TODO: 实现 47（二刷重做位——原实现见 git 历史）
-    public permuteUnique(int[] nums)
+    // TODO: 实现 47（二刷重做位——原实现见 git 历史）
+    public List<List<Integer>> permuteUnique(int[] nums) {
         throw new UnsupportedOperationException("TODO: 待实现");
     }
 

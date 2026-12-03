@@ -40,8 +40,13 @@ import java.util.Arrays;
  * <p>　　　　相等分支免费继承（无 +1）
  * <p>【关联】P1143（同表骨架——继承变操作代价）；P583（只删版——被砍）；P44 通配符匹配（延伸）
  *
- * <p>LCS 签名：    // TODO: 实现 72（二刷重做位——原实现见 git 历史）
-    public minDistance(String word1, String word2)
+ * <p>LCS 签名：minDistance(String word1, String word2)。
+ */
+public class P72EditDistance {
+
+    /** 你的实现（修正版：地基两行 + 相等免费继承——与 1143 的搬运三件套对账后）。 */
+    // TODO: 实现 72（二刷重做位——原实现见 git 历史）
+    public int minDistance(String word1, String word2) {
         throw new UnsupportedOperationException("TODO: 待实现");
     }
 

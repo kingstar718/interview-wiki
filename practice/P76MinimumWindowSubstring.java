@@ -40,8 +40,13 @@ import java.util.Arrays;
  * <p>「越长越合法」滑窗分类（与 209 同族铺垫）；涵盖定义；ansLeft/ansRight 惯例；
  * <p>方法二缺口计数（less=缺的字母个数含重数，less==0 判涵盖）——骨架采用其思想，
  * <p>账本形态用"种数 valid"与"缺口 less"二选一（等价，缺口版临界判断更平）。
- * <p>LCS 签名：    // TODO: 实现 76（二刷重做位——原实现见 git 历史）
-    public minWindow(String s, String t)
+ * <p>LCS 签名：minWindow(String s, String t)。
+ */
+public class P76MinimumWindowSubstring {
+
+    /** 你的实现（不定长滑窗最短模板：valid==needKinds 收缩榨最短，start/len 成对替换）。 */
+    // TODO: 实现 76（二刷重做位——原实现见 git 历史）
+    public String minWindow(String s, String t) {
         throw new UnsupportedOperationException("TODO: 待实现");
     }
 

@@ -30,8 +30,8 @@ import java.util.Set;
  */
 public class P18FourSum {
 
-    public List<List<Integer>>     // TODO: 实现 18（二刷重做位——原实现见 git 历史）
-    public fourSum(int[] nums, int target)
+    // TODO: 实现 18（二刷重做位——原实现见 git 历史）
+    public List<List<Integer>> fourSum(int[] nums, int target) {
         throw new UnsupportedOperationException("TODO: 待实现");
     }
 

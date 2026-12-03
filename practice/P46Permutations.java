@@ -22,8 +22,8 @@ import java.util.Set;
 public class P46Permutations {
 
     /** 你的实现 v2（原地交换法：path=数组前缀 [0..start-1]，池=[start..]，撤销=同一对 swap 再来一遍）。 */
-    public List<List<Integer>>     // TODO: 实现 46（二刷重做位——原实现见 git 历史）
-    public permute(int[] nums)
+    // TODO: 实现 46（二刷重做位——原实现见 git 历史）
+    public List<List<Integer>> permute(int[] nums) {
         throw new UnsupportedOperationException("TODO: 待实现");
     }
 
