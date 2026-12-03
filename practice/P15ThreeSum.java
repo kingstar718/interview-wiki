@@ -42,9 +42,34 @@ public class P15ThreeSum {
 
     /** 你的实现（排序+固定 i+对撞；i 跳重 + 命中后双侧跳重——三层去重对账）。
      *  注：nums[i]>0 剪枝可选（纯性能，正确性靠去重层）。 */
-    // TODO: 实现 15（二刷重做位——原实现见 git 历史）
+    /** 你的实现（排序+定一移双指对撞；i/双侧去重 while+步进——二刷一次成型零卡点）。 */
     public List<List<Integer>> threeSum(int[] nums) {
-        throw new UnsupportedOperationException("TODO: 待实现");
+        Arrays.sort(nums);
+        List<List<Integer>> res = new ArrayList<>();
+        for (int i = 0; i < nums.length - 2; i++) {
+            if (i > 0 && nums[i] == nums[i - 1]) continue;
+            int v = -nums[i];
+            int l = i + 1, r = nums.length - 1;
+            while (l < r) {
+                int s = nums[l] + nums[r];
+                if (s == v) {
+                    List<Integer> list = new ArrayList<>();
+                    list.add(nums[i]);
+                    list.add(nums[l]);
+                    list.add(nums[r]);
+                    res.add(list);
+                    while (l < r && nums[l] == nums[l + 1]) l++;
+                    while (l < r && nums[r] == nums[r - 1]) r--;
+                    l++;
+                    r--;
+                } else if (s > v) {
+                    r--;
+                } else if (s < v) {
+                    l++;
+                }
+            }
+        }
+        return res;
     }
 
 public static void main(String[] args) {
