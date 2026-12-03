@@ -20,32 +20,12 @@ import java.util.List;
 public class P47PermutationsII {
 
     /** 你的实现（v1：i>1、used 整盘重置、start 计数层号——3 处问题待修）。 */
-    public List<List<Integer>> permuteUnique(int[] nums) {
-        List<List<Integer>> res = new ArrayList<>();
-        boolean[] used = new boolean[nums.length];
-        Arrays.sort(nums);
-        backtrack(nums, 0, used, new ArrayList<>(), res);
-        return res;
+    public List<List<Integer>>     // TODO: 实现 47（二刷重做位——原实现见 git 历史）
+    public permuteUnique(int[] nums)
+        throw new UnsupportedOperationException("TODO: 待实现");
     }
 
-    private void backtrack(int[] nums, int start, boolean[] used, List<Integer> path, List<List<Integer>> res) {
-        if (nums.length == start) {
-            res.add(new ArrayList<>(path));
-            return;
-        }
-        for (int i = 0; i < nums.length; i++) {
-            if (used[i] || (i > 0 && nums[i] == nums[i - 1] && !used[i - 1])) {
-                continue;
-            }
-            path.add(nums[i]);
-            used[i] = true;
-            backtrack(nums, start + 1, used, path, res);
-            path.remove(path.size() - 1);
-            used[i] = false;
-        }
-    }
-
-    public static void main(String[] args) {
+public static void main(String[] args) {
         P47PermutationsII solver = new P47PermutationsII();
 
         run(solver, new int[]{1, 1, 2}, "示例1 官方 → 3 种");

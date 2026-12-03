@@ -30,42 +30,12 @@ import java.util.Set;
  */
 public class P18FourSum {
 
-    public List<List<Integer>> fourSum(int[] nums, int target) {
-        Arrays.sort(nums);
-        List<List<Integer>> res = new ArrayList<>();
-        for (int i = 0; i < nums.length - 3; i++) {
-            if (i > 0 && nums[i] == nums[i - 1]) {
-                continue;
-            }
-            for (int j = i + 1; j < nums.length - 2; j++) {
-                if (j > i + 1 && nums[j] == nums[j - 1]) {
-                    continue;
-                }
-                int l = j + 1, r = nums.length - 1;
-                while (l < r) {
-                    long sum = (long) nums[i] + nums[j] + nums[l] + nums[r];
-                    if (sum < target) {
-                        l++;
-                    } else if (sum > target) {
-                        r--;
-                    } else {
-                        res.add(new ArrayList<>(Arrays.asList(nums[i], nums[j], nums[l], nums[r])));
-                        while (l < r && nums[l] == nums[l + 1]) {
-                            l++;
-                        }
-                        while (l < r && nums[r] == nums[r - 1]) {
-                            r--;
-                        }
-                        l++;
-                        r--;
-                    }
-                }
-            }
-        }
-        return res;
+    public List<List<Integer>>     // TODO: 实现 18（二刷重做位——原实现见 git 历史）
+    public fourSum(int[] nums, int target)
+        throw new UnsupportedOperationException("TODO: 待实现");
     }
 
-    public static void main(String[] args) {
+public static void main(String[] args) {
         P18FourSum solver = new P18FourSum();
 
         run(solver, new int[]{1, 0, -1, 0, -2, 2}, 0,

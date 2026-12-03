@@ -40,34 +40,12 @@ import java.util.Arrays;
  * <p>　　　　相等分支免费继承（无 +1）
  * <p>【关联】P1143（同表骨架——继承变操作代价）；P583（只删版——被砍）；P44 通配符匹配（延伸）
  *
- * <p>LCS 签名：minDistance(String word1, String word2)。
- */
-public class P72EditDistance {
-
-    /** 你的实现（修正版：地基两行 + 相等免费继承——与 1143 的搬运三件套对账后）。 */
-    public int minDistance(String word1, String word2) {
-        int m = word1.length();
-        int n = word2.length();
-        int[][] dp = new int[m + 1][n + 1];
-        for (int i = 0; i <= m; i++) {
-            dp[i][0] = i;
-        }
-        for (int j = 0; j <= n; j++) {
-            dp[0][j] = j;
-        }
-        for (int i = 1; i <= m; i++) {
-            for (int j = 1; j <= n; j++) {
-                if (word1.charAt(i - 1) == word2.charAt(j - 1)) {
-                    dp[i][j] = dp[i - 1][j - 1];
-                } else {
-                    dp[i][j] = Math.min(dp[i - 1][j - 1], Math.min(dp[i - 1][j], dp[i][j - 1])) + 1;
-                }
-            }
-        }
-        return dp[m][n];
+ * <p>LCS 签名：    // TODO: 实现 72（二刷重做位——原实现见 git 历史）
+    public minDistance(String word1, String word2)
+        throw new UnsupportedOperationException("TODO: 待实现");
     }
 
-    public static void main(String[] args) {
+public static void main(String[] args) {
         P72EditDistance solver = new P72EditDistance();
 
         run(solver, "horse", "ros", "官方例1 → 3");

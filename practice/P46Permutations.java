@@ -22,34 +22,12 @@ import java.util.Set;
 public class P46Permutations {
 
     /** 你的实现 v2（原地交换法：path=数组前缀 [0..start-1]，池=[start..]，撤销=同一对 swap 再来一遍）。 */
-    public List<List<Integer>> permute(int[] nums) {
-        List<List<Integer>> res = new ArrayList<>();
-        backtrack(nums, 0, res);
-        return res;
+    public List<List<Integer>>     // TODO: 实现 46（二刷重做位——原实现见 git 历史）
+    public permute(int[] nums)
+        throw new UnsupportedOperationException("TODO: 待实现");
     }
 
-    private void backtrack(int[] nums, int start, List<List<Integer>> res) {
-        if (start == nums.length) {
-            List<Integer> path = new ArrayList<>();
-            for (int i : nums) {
-                path.add(i);
-            }
-            res.add(path);
-        }
-        for (int i = start; i < nums.length; i++) {
-            swap(nums, start, i);
-            backtrack(nums, start + 1, res);
-            swap(nums, i, start);
-        }
-    }
-
-    private void swap(int[] nums, int i, int j) {
-        int temp = nums[i];
-        nums[i] = nums[j];
-        nums[j] = temp;
-    }
-
-    public static void main(String[] args) {
+public static void main(String[] args) {
         P46Permutations solver = new P46Permutations();
 
         run(solver, new int[]{1, 2, 3}, "示例1 官方 3!=6");

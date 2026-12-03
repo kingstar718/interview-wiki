@@ -36,41 +36,12 @@ import java.util.List;
  * <p>　　　　对撞单调性（排序保证两数之和的单调方向）；去重边界（l<r 守卫防越界）
  * <p>【关联】P1 两数之和（有序版内核）；P167 两数之和II（对撞原型）；P18 四数之和（套娃加一层）
  *
- * <p>LCS 签名：threeSum(int[] nums)。
- */
-public class P15ThreeSum {
-
-    /** 你的实现（排序+固定 i+对撞；i 跳重 + 命中后双侧跳重——三层去重对账）。
-     *  注：nums[i]>0 剪枝可选（纯性能，正确性靠去重层）。 */
-    public List<List<Integer>> threeSum(int[] nums) {
-        List<List<Integer>> res = new ArrayList<>();
-        Arrays.sort(nums);
-        for (int i = 0; i < nums.length - 2; i++) {
-            if (i > 0 && nums[i] == nums[i - 1]) {
-                continue;
-            }
-            int l = i + 1;
-            int r = nums.length - 1;
-            int target = -nums[i];
-            while (l < r) {
-                int sum = nums[l] + nums[r];
-                if (sum == target) {
-                    res.add(Arrays.asList(nums[i], nums[l], nums[r]));
-                    while (l < r && nums[l] == nums[l+1]) l++;
-                    while (l < r && nums[r] == nums[r-1]) r--;
-                    l++;
-                    r--;
-                } else if (sum < target) {
-                    l++;
-                } else {
-                    r--;
-                }
-            }
-        }
-        return res;
+ * <p>LCS 签名：    // TODO: 实现 15（二刷重做位——原实现见 git 历史）
+    public threeSum(int[] nums)
+        throw new UnsupportedOperationException("TODO: 待实现");
     }
 
-    public static void main(String[] args) {
+public static void main(String[] args) {
         P15ThreeSum solver = new P15ThreeSum();
 
         run(solver, new int[]{-1, 0, 1, 2, -1, -4}, "官方例 → 2 组");
