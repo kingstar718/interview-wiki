@@ -30,14 +30,14 @@ import java.util.Set;
  */
 public class P18FourSum {
 
-    /** 你的实现（15 套娃：定两位+对撞；long 防四数溢出；j 去重 j>i+1 口径——一次成型）。 */
+    /** 你的实现（15 套娃：定两位+对撞；long 防四数溢出；j 去重锚=i+1——初版锚写成 1 被 LC 抓出，j 去重锚必须随套娃层内移）。 */
     public List<List<Integer>> fourSum(int[] nums, int target) {
         Arrays.sort(nums);
         List<List<Integer>> res = new ArrayList<>();
         for (int i = 0; i < nums.length - 2; i++) {
             if (i > 0 && nums[i] == nums[i - 1]) continue;
             for (int j = i + 1; j < nums.length - 1; j++) {
-                if (j > 1 && nums[j] == nums[j - 1]) continue;
+                if (j > i + 1 && nums[j] == nums[j - 1]) continue;
                 int iv = nums[i];
                 int jv = nums[j];
                 long t2 = ((long) target - iv - jv);
@@ -77,6 +77,7 @@ public static void main(String[] args) {
                 new int[][]{}, "int 溢出陷阱：必须用 long");
         run(solver, new int[]{1000000000, 1000000000, 1000000000, 1000000000}, 0,
                 new int[][]{}, "大数无解");
+        run(solver, new int[]{-2,-1,-1,1,1,2,2}, 0, new int[][]{{-2,-1,1,2},{-1,-1,1,1}}, "LC杀手例：j去重锚");
     }
 
     private static void run(P18FourSum solver, int[] nums, int target, int[][] expected, String name) {
