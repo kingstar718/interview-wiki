@@ -30,9 +30,36 @@ import java.util.Set;
  */
 public class P18FourSum {
 
-    // TODO: 实现 18（二刷重做位——原实现见 git 历史）
+    /** 你的实现（15 套娃：定两位+对撞；long 防四数溢出；j 去重 j>i+1 口径——一次成型）。 */
     public List<List<Integer>> fourSum(int[] nums, int target) {
-        throw new UnsupportedOperationException("TODO: 待实现");
+        Arrays.sort(nums);
+        List<List<Integer>> res = new ArrayList<>();
+        for (int i = 0; i < nums.length - 2; i++) {
+            if (i > 0 && nums[i] == nums[i - 1]) continue;
+            for (int j = i + 1; j < nums.length - 1; j++) {
+                if (j > 1 && nums[j] == nums[j - 1]) continue;
+                int iv = nums[i];
+                int jv = nums[j];
+                long t2 = ((long) target - iv - jv);
+                int l = j + 1;
+                int r = nums.length - 1;
+                while (l < r) {
+                    long t3 = nums[l] + nums[r];
+                    if (t2 == t3) {
+                        res.add(Arrays.asList(iv, jv, nums[l], nums[r]));
+                        while (l < r && nums[l] == nums[l + 1]) l++;
+                        while (l < r && nums[r] == nums[r - 1]) r--;
+                        l++;
+                        r--;
+                    } else if (t2 > t3) {
+                        l++;
+                    } else {
+                        r--;
+                    }
+                }
+            }
+        }
+        return res;
     }
 
 public static void main(String[] args) {
