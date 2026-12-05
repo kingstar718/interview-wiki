@@ -45,9 +45,25 @@ import java.util.Deque;
 public class P42TrappingRainWater {
 
     /** 你的实现（双指针流：矮侧先行——leftMax<rightMax 时左格水位已锁死）。 */
-    // TODO: 实现 42（二刷重做位——原实现见 git 历史）
+    /** 你的实现（双指针矮侧先行：水位=min(两墙)被矮侧完全确定——卡点"min放墙不放减法"
+     *  本次按模型论证重写而非默写；"矮墙封顶"一句话可复述）。 */
     public int trap(int[] height) {
-        throw new UnsupportedOperationException("TODO: 待实现");
+        if (height.length == 0) return 0;
+        int l = 0, r = height.length - 1;
+        int water = 0;
+        int lMax = height[l], rMax = height[r];
+        while (l < r) {
+            if (lMax <= rMax) {
+                l++;
+                lMax = Math.max(lMax, height[l]);
+                water += lMax - height[l];
+            } else {
+                r--;
+                rMax = Math.max(rMax, height[r]);
+                water += rMax - height[r];
+            }
+        }
+        return water;
     }
 
 public static void main(String[] args) {
