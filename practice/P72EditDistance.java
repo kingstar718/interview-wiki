@@ -45,9 +45,26 @@ import java.util.Arrays;
 public class P72EditDistance {
 
     /** 你的实现（修正版：地基两行 + 相等免费继承——与 1143 的搬运三件套对账后）。 */
-    // TODO: 实现 72（二刷重做位——原实现见 git 历史）
+    /** 你的实现（二维终点站：地基两行 i/j 全部自推、相等+0/不等1+min三源——
+     *  跨题搬表三问"量纲"实锤内化："赚了才+1 vs 花了才+1"。 */
     public int minDistance(String word1, String word2) {
-        throw new UnsupportedOperationException("TODO: 待实现");
+        int[][] dp = new int[word1.length()+1][word2.length()+1];
+        for (int i = 0; i <= word1.length(); i++) {
+            dp[i][0] = i;
+        }
+        for (int i = 0; i <= word2.length(); i++) {
+            dp[0][i] = i;
+        }
+        for (int i = 1; i <= word1.length(); i++) {
+            for (int j = 1; j <= word2.length(); j++) {
+                if (word1.charAt(i - 1) == word2.charAt(j - 1)) {
+                    dp[i][j] = dp[i - 1][j - 1];
+                } else {
+                    dp[i][j] = Math.min(dp[i - 1][j - 1], Math.min(dp[i - 1][j], dp[i][j - 1])) + 1;
+                }
+            }
+        }
+        return dp[word1.length()][word2.length()];
     }
 
 public static void main(String[] args) {
