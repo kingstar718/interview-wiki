@@ -22,10 +22,26 @@ import java.util.List;
  */
 public class P77Combinations {
 
-    /** 你的实现：start 从 1 起，闭边界剪枝 i <= n - need + 1，撤销 remove(size-1)。 */
-    // TODO: 实现 77（二刷重做位——原实现见 git 历史）
+    /** 你的实现（start 型原型：start=1 内化、JDK8 remove、剪枝 need=n-i+1>=need
+     *  → i<=n-need+1 推导后补上——错题本"比较符匹配合同"第三条兑现；
+     *  无剪枝实验：AC 但 98MB vs 剪枝版省近半——剪枝是性能非正确性）。 */
     public List<List<Integer>> combine(int n, int k) {
-        throw new UnsupportedOperationException("TODO: 待实现");
+        List<List<Integer>> res = new ArrayList<>();
+        dfs(n, k, 1, new ArrayList<>(), res);
+        return res;
+    }
+
+    private void dfs(int n, int k, int start, List<Integer> path, List<List<Integer>> res) {
+        if (path.size() == k) {
+            res.add(new ArrayList<>(path));
+            return;
+        }
+        int need = k - path.size();
+        for (int i = start; i <= n - need + 1; i++) {
+            path.add(i);
+            dfs(n, k, i + 1, path, res);
+            path.remove(path.size() -1);
+        }
     }
 
 public static void main(String[] args) {
