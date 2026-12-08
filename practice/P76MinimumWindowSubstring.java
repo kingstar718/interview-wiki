@@ -45,9 +45,34 @@ import java.util.Arrays;
 public class P76MinimumWindowSubstring {
 
     /** 你的实现（不定长滑窗最短模板：valid==needKinds 收缩榨最短，start/len 成对替换）。 */
-    // TODO: 实现 76（二刷重做位——原实现见 git 历史）
+    /** 你的实现（灵神口径：int[128]+无脑减+cnt；ansLeft/ansLen 混比一次自纠——
+     *  "min 只放墙不放减法"同族新成员：比较对象也要对账）。 */
     public String minWindow(String s, String t) {
-        throw new UnsupportedOperationException("TODO: 待实现");
+        int[] need = new int[128];
+        char[] chars = t.toCharArray();
+        for (char c : chars) need[c]++;
+
+        int tLen = chars.length;
+        int ansLeft = -1;
+        int left = 0;
+        int ansLen = Integer.MAX_VALUE;
+        for (int right = 0; right < s.length(); right++) {
+            char in = s.charAt(right);
+            need[in]--;
+            if (need[in] >= 0) tLen--;
+
+            while (tLen == 0) {
+                if (right - left + 1 < ansLen) {
+                    ansLen = right - left + 1;
+                    ansLeft = left;
+                }
+                char out = s.charAt(left);
+                need[out]++;
+                if (need[out] > 0) tLen++;
+                left++;
+            }
+        }
+        return ansLeft == -1 ? "" : s.substring(ansLeft, ansLeft+ ansLen);
     }
 
 public static void main(String[] args) {
