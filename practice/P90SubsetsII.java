@@ -20,26 +20,12 @@ import java.util.List;
 public class P90SubsetsII {
 
     /** 你的实现（goto 话版本：有去重、无撤销——撤销那行丢了）。 */
+    // TODO: 实现 90（二刷重做位——原实现见 git 历史）
     public List<List<Integer>> subsetsWithDup(int[] nums) {
-        List<List<Integer>> res = new ArrayList<>();
-        Arrays.sort(nums);
-        backtrack(nums, 0, new ArrayList<>(), res);
-        return res;
+        throw new UnsupportedOperationException("TODO: 待实现");
     }
 
-    private void backtrack(int[] nums, int start, List<Integer> path, List<List<Integer>> res) {
-        res.add(new ArrayList<>(path));
-        for (int i = start; i < nums.length; i++) {
-            if (i > start && nums[i] == nums[i - 1]) {
-                continue;
-            }
-            path.add(nums[i]);
-            backtrack(nums, i + 1, path, res);
-            path.remove(path.size() - 1);
-        }
-    }
-
-    public static void main(String[] args) {
+public static void main(String[] args) {
         P90SubsetsII solver = new P90SubsetsII();
 
         run(solver, new int[]{1, 2, 2}, "示例1 官方 → 6 个（8 个去重 2 个）");
