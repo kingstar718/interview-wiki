@@ -56,57 +56,12 @@ public class P98ValidateBinarySearchTree {
     /** 中序版共享状态：上一个被访问的节点值。⚠️ 每次调用 isValidBST 前要重置为 null。 */
     private Integer prev = null;
 
+    // TODO: 实现 98（二刷重做位——原实现见 git 历史）
     public boolean isValidBST(TreeNode root) {
-        prev = null;
-        return dfs(root);
+        throw new UnsupportedOperationException("TODO: 待实现");
     }
 
-    private boolean dfs(TreeNode root) {
-        if (root == null) {
-            return true;
-        }
-        if (!dfs(root.left)) {
-            return false;
-        }
-        if (prev != null && prev >= root.val) {
-            return false;
-        }
-        prev = root.val;
-        return dfs(root.right);
-    }
-
-    private boolean dfs(TreeNode root, Integer prev) {
-        if (root == null) {
-            return true;
-        }
-        if (!dfs(root.left, prev)) {
-            return false;
-        }
-        if (prev != null && prev >= root.val) {
-            return false;
-        }
-        prev = root.val;
-        return dfs(root.right, prev);
-    }
-
-    public boolean isValidBSTByBounds(TreeNode root) {
-        return validate(root, null, null);
-    }
-
-    private boolean validate(TreeNode root, Integer low, Integer high) {
-        if (root == null) {
-            return true;
-        }
-        if (low != null && low >= root.val) {
-            return false;
-        }
-        if (high != null && high <= root.val) {
-            return false;
-        }
-        return validate(root.left, low, root.val) && validate(root.right, root.val, high);
-    }
-
-    public static void main(String[] args) {
+public static void main(String[] args) {
         P98ValidateBinarySearchTree solver = new P98ValidateBinarySearchTree();
 
         run(solver, new Integer[]{2, 1, 3}, true, "示例1 合法 BST");
