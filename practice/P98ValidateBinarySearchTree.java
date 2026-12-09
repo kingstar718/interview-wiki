@@ -56,9 +56,18 @@ public class P98ValidateBinarySearchTree {
     /** 中序版共享状态：上一个被访问的节点值。⚠️ 每次调用 isValidBST 前要重置为 null。 */
     private Integer prev = null;
 
-    // TODO: 实现 98（二刷重做位——原实现见 git 历史）
+    /** 你的实现（区间传递：long 边界兜 int 两极端；开区间判界——
+     *  一级+二级提示后一次成型；全局约束折叠为 (lo,hi) 两数字）。 */
     public boolean isValidBST(TreeNode root) {
-        throw new UnsupportedOperationException("TODO: 待实现");
+        return dfs(root, Long.MIN_VALUE, Long.MAX_VALUE);
+    }
+
+    private boolean dfs(TreeNode root, long lo, long hi) {
+        if (root == null) return true;
+        if (root.val <= lo || root.val >= hi) {
+            return false;
+        }
+        return dfs(root.left, lo, root.val) && dfs(root.right, root.val, hi);
     }
 
 public static void main(String[] args) {
@@ -102,8 +111,7 @@ public static void main(String[] args) {
 
     private static void run(P98ValidateBinarySearchTree solver, Integer[] tree, boolean expected, String name) {
         String label = name + " tree=" + java.util.Arrays.toString(tree);
-        runOne(label + " [中序]", expected, () -> solver.isValidBST(build(tree)));
-        runOne(label + " [上下界]", expected, () -> solver.isValidBSTByBounds(build(tree)));
+        runOne(label + " [区间]", expected, () -> solver.isValidBST(build(tree)));
     }
 
     private static void runOne(String label, boolean expected, java.util.function.BooleanSupplier call) {
