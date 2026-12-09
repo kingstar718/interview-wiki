@@ -20,9 +20,25 @@ import java.util.List;
 public class P90SubsetsII {
 
     /** 你的实现（goto 话版本：有去重、无撤销——撤销那行丢了）。 */
-    // TODO: 实现 90（二刷重做位——原实现见 git 历史）
+    /** 你的实现（start型+每节点收账+同层去重 i>start 锚+排序前提——
+     *  两个坑：初版 start==n-1 提前return丢答案；漏排序被杀手哨兵 [2,1,2] 补抓）。 */
     public List<List<Integer>> subsetsWithDup(int[] nums) {
-        throw new UnsupportedOperationException("TODO: 待实现");
+        Arrays.sort(nums);
+        List<List<Integer>> res = new ArrayList<>();
+        dfs(nums, 0, new ArrayList<>(), res);
+        return res;
+
+    }
+
+    private void dfs(int[] nums, int start, List<Integer> path, List<List<Integer>> res) {
+        res.add(new ArrayList<>(path));
+
+        for (int i = start; i < nums.length; i++) {
+            if (i > start && nums[i] == nums[i - 1]) continue;
+            path.add(nums[i]);
+            dfs(nums, i + 1, path, res);
+            path.remove(path.size() - 1);
+        }
     }
 
 public static void main(String[] args) {
@@ -35,6 +51,7 @@ public static void main(String[] args) {
         run(solver, new int[]{0}, "0 单元素");
         run(solver, new int[]{5, 4, 4, 3, 3, 3}, "乱序+重复组 24 个？暴力定");
         run(solver, new int[]{1, 1, 1, 1, 1, 1, 1, 1, 1, 1}, "十个 1 → 11 个（压力+全重复）");
+        run(solver, new int[]{2, 1, 2}, "杀手例：未排序去重失效 → 6 个");
     }
 
     // ---------- 测试辅助（提交 LeetCode 时删除） ----------
