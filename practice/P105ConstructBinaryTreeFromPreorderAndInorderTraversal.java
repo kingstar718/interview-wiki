@@ -62,26 +62,6 @@ public class P105ConstructBinaryTreeFromPreorderAndInorderTraversal {
     }
 
     /** 你的第 1 版：copyOfRange 传子数组（AC 203/203，O(n²) 最坏）。 */
-    public TreeNode buildTreeByCopyRange(int[] preorder, int[] inorder) {
-        if (preorder.length == 0 || inorder.length == 0) {
-            return null;
-        }
-        int pix = 0;
-        int rootVal = preorder[0];
-        TreeNode root = new TreeNode(rootVal);
-        for (int i : inorder) {
-            if (i == rootVal) {
-                break;
-            }
-            pix++;
-        }
-        root.left = buildTreeByCopyRange(java.util.Arrays.copyOfRange(preorder, 1, pix + 1),
-                java.util.Arrays.copyOfRange(inorder, 0, pix + 1));
-        root.right = buildTreeByCopyRange(java.util.Arrays.copyOfRange(preorder, pix + 1, preorder.length),
-                java.util.Arrays.copyOfRange(inorder, pix + 1, inorder.length));
-        return root;
-    }
-
 
     /**
      * 你的第 2 版：下标 + HashMap（AC 203/203，O(n)）。
@@ -92,9 +72,27 @@ public class P105ConstructBinaryTreeFromPreorderAndInorderTraversal {
      * <p>　但这行正确性依赖 `inL > inR` 守卫：若只留 `preL > preR`，会 ArrayIndexOutOfBounds。
      * <p>　习惯写法：左终点用 `preL + leftSize`，则 `preL > preR` 单独即可判空。
      */
-    // TODO: 实现 105（二刷重做位——原实现见 git 历史）
+    /** 你的实现（前序首位定根+中序定位得 leftLen；leftLen=k-inL 两套坐标系对账——
+     *  "隐约记得"起步，一级提示后一次成型；查 k 全数组线性扫（可换 Map 优化）。 */
     public TreeNode buildTree(int[] preorder, int[] inorder) {
-        throw new UnsupportedOperationException("TODO: 待实现");
+        return build(preorder, inorder, 0, preorder.length - 1, 0, inorder.length - 1);
+    }
+
+    private TreeNode build(int[] pre, int[] in, int preL, int preR, int inL, int inR) {
+        if (preL > preR) return null;
+        int rootVal = pre[preL];
+        int k = 0;
+        for (int i = 0; i < in.length; i++) {
+            if (in[i] == rootVal) {
+                k = i;
+                break;
+            }
+        }
+        int leftLen = k - inL;
+        TreeNode root = new TreeNode(rootVal);
+        root.left = build(pre, in, preL + 1, preL + leftLen, inL, k - 1);
+        root.right = build(pre, in, preL + leftLen + 1, preR, k + 1, inR);
+        return root;
     }
 
 public static void main(String[] args) {
@@ -136,16 +134,6 @@ public static void main(String[] args) {
             boolean inOk = in.size() == inorder.length;
             for (int i = 0; inOk && i < inorder.length; i++) {
                 if (in.get(i) != inorder[i]) inOk = false;
-            }
-
-            // 三版一致性检查（仅打印，不影响主判定）
-            String s0 = serialize(root);
-            String s1 = serialize(solver.buildTreeByIndex(preorder, inorder));
-            String s2 = serialize(solver.buildTreeByLen(preorder, inorder));
-            String s3 = serialize(solver.buildTreeByCopyRange(preorder, inorder));
-            if (!s0.equals(s1) || !s0.equals(s2) || !s0.equals(s3)) {
-                System.out.println("[MISMATCH] " + label + "\n        yours=" + s0
-                        + "\n        index=" + s1 + "\n         len=" + s2 + "\n        copy=" + s3);
             }
 
             if (!preOk) {
