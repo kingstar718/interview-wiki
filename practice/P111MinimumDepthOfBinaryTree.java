@@ -51,46 +51,12 @@ public class P111MinimumDepthOfBinaryTree {
         }
     }
 
+    // TODO: 实现 111（二刷重做位——原实现见 git 历史）
     public int minDepth(TreeNode root) {
-        if (root == null) {
-            return 0;
-        }
-        Deque<TreeNode> dq = new ArrayDeque<>();
-        dq.offer(root);
-        int count = 1;
-        while (!dq.isEmpty()) {
-            int size = dq.size();
-            for (int i = 0; i < size; i++) {
-                TreeNode pop = dq.poll();
-                if (pop.left == null && pop.right == null) {
-                    return count;
-                }
-                if (pop.left != null) dq.offer(pop.left);
-                if (pop.right != null) dq.offer(pop.right);
-            }
-            count++;
-        }
-        return count;
+        throw new UnsupportedOperationException("TODO: 待实现");
     }
 
-    /**
-     * DFS 递归版（TODO：由你自己实现，与 BFS 版对照）。
-     * 提示：单侧空子树必须特判，否则 1 + min(...) 会拿到 0。
-     */
-    public int minDepthDfs(TreeNode root) {
-        if (root == null) {
-            return 0;
-        }
-        if (root.left == null) {
-            return 1 + minDepthDfs(root.right);
-        }
-        if (root.right == null) {
-            return 1 + minDepthDfs(root.left);
-        }
-        return 1 + Math.min(minDepthDfs(root.left), minDepthDfs(root.right));
-    }
-
-    public static void main(String[] args) {
+public static void main(String[] args) {
         P111MinimumDepthOfBinaryTree solver = new P111MinimumDepthOfBinaryTree();
 
         run(solver, new Integer[]{3, 9, 20, null, null, 15, 7}, 2, "示例1 根→9 即叶子");
