@@ -51,9 +51,20 @@ public class P111MinimumDepthOfBinaryTree {
         }
     }
 
-    // TODO: 实现 111（二刷重做位——原实现见 git 历史）
+    /** 你的实现（min(左,右) 前先排"空侧不算叶子"：0 深度=没有子树，
+     *  不能参与 min——104 照抄必错的坑自主避开）。 */
     public int minDepth(TreeNode root) {
-        throw new UnsupportedOperationException("TODO: 待实现");
+        if (root == null) return 0;
+        int left = minDepth(root.left);
+        int right = minDepth(root.right);
+        // 这里如果某一边==0是不取的
+        if (left != 0 && right != 0) {
+            return 1 + Math.min(left, right);
+        } else if (left != 0) {
+            return 1 + left;
+        } else {
+            return 1 + right;
+        }
     }
 
 public static void main(String[] args) {
