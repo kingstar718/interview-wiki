@@ -46,35 +46,12 @@ public class P121BestTimeToBuyAndSellStock {
 
     /** 你的实现【状态机流】：hold/free 两态现金流滚动（贪心版见 maxProfitGreedy 对照；
      *  O(n²) 暴力首版由 LC 规模核算判死——n≤10⁵ 必 TLE，教训入错题本）。 */
+    // TODO: 实现 121（二刷重做位——原实现见 git 历史）
     public int maxProfit(int[] prices) {
-        int hold = -prices[0];
-        int free = 0;
-        for (int i = 1; i < prices.length; i++) {
-            // 继续持有 or 今天买（0 现金起步——单笔锁）
-            int newHold = Math.max(hold, -prices[i]);
-            // 继续空仓 or 卖（引用旧 hold——先算两个 new 再统一提交）
-            int newFree = Math.max(free, hold + prices[i]);
-            hold = newHold;
-            free = newFree;
-        }
-        return free;
+        throw new UnsupportedOperationException("TODO: 待实现");
     }
 
-    /** 你的实现【贪心流】（历史最低价滚动——与状态机逐日对表的等价版，对照存档）。 */
-    public int maxProfitGreedy(int[] prices) {
-        int miniPrice = prices[0];
-        int best = 0;
-        for (int i = 1; i < prices.length; i++) {
-            if (miniPrice > prices[i]) {
-                miniPrice = prices[i];
-            } else {
-                best = Math.max(best, prices[i] - miniPrice);
-            }
-        }
-        return best;
-    }
-
-    public static void main(String[] args) {
+public static void main(String[] args) {
         P121BestTimeToBuyAndSellStock solver = new P121BestTimeToBuyAndSellStock();
 
         run(solver, new int[]{7, 1, 5, 3, 6, 4}, "官方例1 → 5（1买6卖）");
@@ -116,12 +93,10 @@ public class P121BestTimeToBuyAndSellStock {
         try {
             int got = solver.maxProfit(Arrays.copyOf(prices, prices.length));
             int want = bruteForce(Arrays.copyOf(prices, prices.length));
-            int ref2 = solver.maxProfitGreedy(Arrays.copyOf(prices, prices.length));
-            boolean ok = got == want && got == ref2;
-            String extra = (got != ref2) ? "（状态机参考不一致！）" : "";
+            boolean ok = got == want;
 
-            System.out.printf("[%s] %-30s prices=%-30s | 参考=%d 状态机=%d 实得=%d %s%n",
-                    ok ? "PASS" : "FAIL", label, Arrays.toString(prices), want, ref2, got, extra);
+            System.out.printf("[%s] %-30s prices=%-30s | 参考=%d 实得=%d%n",
+                    ok ? "PASS" : "FAIL", label, Arrays.toString(prices), want, got);
         } catch (UnsupportedOperationException e) {
             System.out.printf("[FAIL] %-30s prices=%-30s | TODO 未实现%n", label, Arrays.toString(prices));
         } catch (Exception e) {
