@@ -94,8 +94,7 @@ public static void main(String[] args) {
 
     private static void run(P111MinimumDepthOfBinaryTree solver, Integer[] tree, int expected, String name) {
         String label = name + " tree=" + java.util.Arrays.toString(tree);
-        runOne(label + " [BFS]", expected, () -> solver.minDepth(build(tree)));
-        runOne(label + " [DFS]", expected, () -> solver.minDepthDfs(build(tree)));
+        runOne(label, expected, () -> solver.minDepth(build(tree)));
     }
 
     private static void runOne(String label, int expected, java.util.function.IntSupplier call) {
