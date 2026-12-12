@@ -67,6 +67,28 @@ public class P111MinimumDepthOfBinaryTree {
         }
     }
 
+    /** BFS 版（双版对照）：层序扫，第一个叶子即最小深度——提前终止优于 DFS 全遍历。
+     *  纪律：size 必须提前快照（边遍历边入队会让层边界消失）。 */
+    public int minDepthBfs(TreeNode root) {
+        if (root == null) return 0;
+        java.util.Queue<TreeNode> queue = new java.util.ArrayDeque<>();
+        queue.offer(root);
+        int depth = 0;
+        while (!queue.isEmpty()) {
+            depth++;
+            int size = queue.size();
+            for (int i = 0; i < size; i++) {
+                TreeNode poll = queue.poll();
+                if (poll.left == null && poll.right == null) {
+                    return depth;
+                }
+                if (poll.left != null) queue.offer(poll.left);
+                if (poll.right != null) queue.offer(poll.right);
+            }
+        }
+        return depth;
+    }
+
 public static void main(String[] args) {
         P111MinimumDepthOfBinaryTree solver = new P111MinimumDepthOfBinaryTree();
 
@@ -105,7 +127,8 @@ public static void main(String[] args) {
 
     private static void run(P111MinimumDepthOfBinaryTree solver, Integer[] tree, int expected, String name) {
         String label = name + " tree=" + java.util.Arrays.toString(tree);
-        runOne(label, expected, () -> solver.minDepth(build(tree)));
+        runOne(label + " [DFS]", expected, () -> solver.minDepth(build(tree)));
+        runOne(label + " [BFS]", expected, () -> solver.minDepthBfs(build(tree)));
     }
 
     private static void runOne(String label, int expected, java.util.function.IntSupplier call) {
