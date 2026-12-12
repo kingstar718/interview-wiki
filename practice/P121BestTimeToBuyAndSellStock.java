@@ -46,9 +46,19 @@ public class P121BestTimeToBuyAndSellStock {
 
     /** 你的实现【状态机流】：hold/free 两态现金流滚动（贪心版见 maxProfitGreedy 对照；
      *  O(n²) 暴力首版由 LC 规模核算判死——n≤10⁵ 必 TLE，教训入错题本）。 */
-    // TODO: 实现 121（二刷重做位——原实现见 git 历史）
+    /** 你的实现（DP 滚动：dp[i]=max(不卖, 今天卖)；minPrice 跨轮保存——
+     *  "best 必须跨轮保存"当年卡点已内化；dp 数组可压成单变量 O(1)）。 */
     public int maxProfit(int[] prices) {
-        throw new UnsupportedOperationException("TODO: 待实现");
+        int[] dp = new int[prices.length];
+        int length = prices.length;
+        if (length <= 1) return 0;
+        dp[0] = 0;
+        int minPrice = prices[0];
+        for (int i = 1; i < length; i++) {
+            minPrice = Math.min(minPrice, prices[i]);
+            dp[i] = Math.max(dp[i - 1], prices[i] - minPrice);
+        }
+        return dp[length - 1];
     }
 
 public static void main(String[] args) {
