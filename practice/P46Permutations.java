@@ -25,26 +25,9 @@ public class P46Permutations {
     /** 你的实现（used 下标制+全池循环；start 已从签名中拔除——
      *  "顺序算新答案→全池+used，不算→start"分界线内化。初版无选择循环、
      *  used 当进度条、start 当进度条三连错，经两次修正成型）。 */
+    // TODO: 实现 46（二刷重做位——原实现见 git 历史）
     public List<List<Integer>> permute(int[] nums) {
-        List<List<Integer>> res = new ArrayList<>();
-        boolean[] used = new boolean[nums.length];
-        dfs(nums, used, new ArrayList<>(), res);
-        return res;
-    }
-
-    private void dfs(int[] nums, boolean[] used, List<Integer> path, List<List<Integer>> res) {
-        if (path.size() == nums.length) {
-            res.add(new ArrayList<>(path));
-            return;
-        }
-        for (int i = 0; i < nums.length; i++) {
-            if (used[i]) continue;
-            path.add(nums[i]);
-            used[i] = true;
-            dfs(nums, used, path, res);
-            path.remove(path.size() - 1);
-            used[i] = false;
-        }
+        throw new UnsupportedOperationException("TODO: 待实现");
     }
 
 public static void main(String[] args) {
