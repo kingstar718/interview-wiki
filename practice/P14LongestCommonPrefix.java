@@ -32,9 +32,20 @@
  */
 public class P14LongestCommonPrefix {
 
-    // TODO: 实现 14（二刷重做位——原实现见 git 历史）
+    /** 你的实现（纵向扫描：外层列号 j 走 strs[0]，内层比其余串；
+     *  初版 strs[i].charAt(i) 列号误当串下标（"i"命名混淆家族）自纠）。 */
     public String longestCommonPrefix(String[] strs) {
-        throw new UnsupportedOperationException("TODO: 待实现");
+        if (strs.length == 0) return "";
+        if (strs.length == 1) return strs[0];
+        for (int i = 0; i < strs[0].length(); i++) {
+            char iC = strs[0].charAt(i);
+            for (int j = 1; j < strs.length; j++) {
+                if (i >= strs[j].length() || strs[j].charAt(i) != iC) {
+                    return strs[0].substring(0, i);
+                }
+            }
+        }
+        return strs[0];
     }
 
     public static void main(String[] args) {
