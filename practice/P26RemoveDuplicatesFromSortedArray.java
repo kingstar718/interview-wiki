@@ -74,7 +74,7 @@ public class P26RemoveDuplicatesFromSortedArray {
             boolean ok = k == want
                     && Arrays.equals(Arrays.copyOf(got, k), Arrays.copyOf(wantArr, want));
 
-            System.out.printf("[%s] %-24s | 参考 k=%d 实得 k=%d%n",
+            System.out.printf("[%s] %-24s | 参考=%d 实得=%d（k）%n",
                     ok ? "PASS" : "FAIL", label, want, k);
             if (!ok) {
                 System.out.printf("       参考前k=%s 实得前k=%s%n",
