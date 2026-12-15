@@ -2,52 +2,80 @@
  * LeetCode 14: 最长公共前缀 (Longest Common Prefix)
  * https://leetcode.cn/problems/longest-common-prefix/
  *
- * <p>【难度】Easy
- * <p>【标签】字符串(String) · 字典树(Trie，进阶)
- * <p>【题型】模拟 / 纵向扫描：逐列比较所有字符串同一位置的字符
- * <p>【考点】边界处理（空数组、含空串）；纵向扫描 vs 横向逐个求公共前缀两种写法
- * <p>【关联】{@link P415AddStrings} —— 同为按位/按列逐字符处理字符串的模拟题
+ * <p>═══════════════════════════════════════════════════════════════════
+ * <p>【完整题面·自足】（二刷大盘筛·数组与字符串 1/8）
  *
- * <p>编写一个函数查找字符串数组 strs 中的最长公共前缀；若不存在公共前缀，返回空串 ""。
+ * <p>■ 题目描述
+ *   给字符串数组 strs，找出这些字符串的**最长公共前缀**；没有公共前缀返回空串 ""。
  *
- * <p>── 思路引导 ──
- * <p>1. 朴素 / 横向：先拿 strs[0] 当前缀，逐个字符串求它与前缀的公共部分并不断缩短，直到扫完。
+ * <p>■ 输入输出（约束）
+ *   输入：String[] strs（1 ≤ strs.length ≤ 200；0 ≤ strs[i].length ≤ 200；小写英文）
+ *   输出：String（最长公共前缀）
  *
- * <p>2. 关键观察（纵向）：也可按「列」比较——固定列 j，检查所有字符串第 j 个字符是否都相同；
- *    一旦某串到头或出现不同，公共前缀就到 j 为止。
+ * <p>■ 示例逐条
+ * <pre>
+ * ["flower","flow","flight"] → "fl"
+ * ["dog","racecar","car"] → ""（无公共前缀）
+ * ["a"] → "a"（单串）
+ * ["","abc"] → ""（含空串）
+ * ["abc","abc","abc"] → "abc"（全同）
+ * ["ab","abc"] → "ab"（一串是另一串的前缀）
+ * </pre>
  *
- * <p>3. 核心技巧：纵向扫描——外层遍历 strs[0] 的每个字符位置 j，内层比较其余串的第 j 位，
- *    发现越界或不等就返回 strs[0] 的前 j 个字符。
+ * <p>═════════════════════════════════════════════════════════════════════
  *
- * <p>4. 复杂度：时间 O(∑len)，空间 O(1)。
- *    边界：空数组返回 ""；任一字符串为空串时公共前缀必为 ""。
+ * <p>【难度】Easy（页频 ★★★·热身题）
+ * <p>【标签】字符串 · 模拟
+ * <p>【关联】P415（按列逐字符模拟同族）；P208（字典树进阶）
+ *
+ * <p>LCS 签名：longestCommonPrefix(String[] strs)。
  */
 public class P14LongestCommonPrefix {
 
+    // TODO: 实现 14（二刷重做位——原实现见 git 历史）
     public String longestCommonPrefix(String[] strs) {
-        // 实现时请按 CLAUDE.md 约定，补上与「思路引导」编号对应的 // Step N 注释
         throw new UnsupportedOperationException("TODO: 待实现");
     }
 
     public static void main(String[] args) {
-        P14LongestCommonPrefix p14 = new P14LongestCommonPrefix();
+        P14LongestCommonPrefix solver = new P14LongestCommonPrefix();
 
-        assertEqual("fl", p14.longestCommonPrefix(new String[]{"flower", "flow", "flight"}), "Example 1");
-        assertEqual("", p14.longestCommonPrefix(new String[]{"dog", "racecar", "car"}), "Example 2 (no common)");
-        assertEqual("a", p14.longestCommonPrefix(new String[]{"a"}), "Single string");
-        assertEqual("", p14.longestCommonPrefix(new String[]{}), "Empty array");
-        assertEqual("", p14.longestCommonPrefix(new String[]{"", "abc"}), "Contains empty string");
-        assertEqual("abc", p14.longestCommonPrefix(new String[]{"abc", "abc", "abc"}), "All identical");
-        assertEqual("ab", p14.longestCommonPrefix(new String[]{"ab", "abc"}), "One is prefix of another");
-
-        System.out.println("All tests passed!");
+        run(solver, new String[]{"flower", "flow", "flight"}, "官方例1 → fl");
+        run(solver, new String[]{"dog", "racecar", "car"}, "无公共 → 空");
+        run(solver, new String[]{"a"}, "单串 → a");
+        run(solver, new String[]{"", "abc"}, "含空串 → 空");
+        run(solver, new String[]{"abc", "abc", "abc"}, "全同 → abc");
+        run(solver, new String[]{"ab", "abc"}, "前缀关系 → ab");
     }
 
-    private static void assertEqual(String expected, String actual, String testName) {
-        if (!expected.equals(actual)) {
-            throw new AssertionError(String.format("[FAIL] %s: expected \"%s\", but got \"%s\"",
-                testName, expected, actual));
+    // ---------- 测试辅助（提交 LeetCode 时删除） ----------
+
+    /** 独立暴力参考：取最短串的每个前缀，逐一验证是否所有串都以它开头（机制独立）。 */
+    private static String bruteForce(String[] strs) {
+        if (strs == null || strs.length == 0) return "";
+        String shortest = strs[0];
+        for (String s : strs) if (s.length() < shortest.length()) shortest = s;
+        for (int len = shortest.length(); len >= 0; len--) {
+            String cand = shortest.substring(0, len);
+            boolean all = true;
+            for (String s : strs) if (!s.startsWith(cand)) { all = false; break; }
+            if (all) return cand;
         }
-        System.out.println("[PASS] " + testName);
+        return "";
+    }
+
+    private static void run(P14LongestCommonPrefix solver, String[] strs, String label) {
+        try {
+            String want = bruteForce(strs);
+            String got = solver.longestCommonPrefix(strs.clone());
+            boolean ok = want.equals(got);
+
+            System.out.printf("[%s] %-18s | 参考=\"%s\" 实得=\"%s\"%n",
+                    ok ? "PASS" : "FAIL", label, want, got);
+        } catch (UnsupportedOperationException e) {
+            System.out.printf("[FAIL] %-18s | TODO 未实现%n", label);
+        } catch (Exception e) {
+            System.out.printf("[FAIL] %-18s | 异常: %s%n", label, e);
+        }
     }
 }
