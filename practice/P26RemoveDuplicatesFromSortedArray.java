@@ -36,9 +36,22 @@ import java.util.Arrays;
  */
 public class P26RemoveDuplicatesFromSortedArray {
 
-    // TODO: 实现 26（二刷重做位——原实现见 git 历史）
+    /** 你的实现（原地读写指针：slow=写位、fast=读；初版只动指针漏搬运
+     *  nums[slow]=nums[fast]——"slow 是下一个该写的位置"语义逼着必须搬）。 */
     public int removeDuplicates(int[] nums) {
-        throw new UnsupportedOperationException("TODO: 待实现");
+        int length = nums.length;
+        if (length == 0) return 0;
+        if (length == 1) return 1;
+        int slow = 0, fast = 1;
+        while (fast < length) {
+            if (nums[slow] != nums[fast]) {
+                slow++;
+                nums[slow] = nums[fast];
+
+            }
+            fast++;
+        }
+        return slow + 1;
     }
 
     public static void main(String[] args) {
