@@ -2,66 +2,92 @@ import java.util.Arrays;
 
 /**
  * LeetCode 27: 移除元素 (Remove Element)
+ * https://leetcode.cn/problems/remove-element/
  *
- * <p>给定数组 nums 和值 val，原地移除所有等于 val 的元素，返回移除后数组的新长度 k。
- * 元素顺序可以改变，且只需保证前 k 个元素为不等于 val 的元素（多余位置无所谓）。
- * 要求：空间复杂度 O(1)。
+ * <p>═══════════════════════════════════════════════════════════════════
+ * <p>【完整题面·自足】（二刷大盘筛·数组与字符串 3/8）
+ *
+ * <p>■ 题目描述
+ *   给数组 nums 和值 val，**原地**移除所有等于 val 的元素，返回新长度 k。
+ *   元素顺序**可以改变**，只需保证前 k 个元素都不等于 val（多余位置无所谓）。
+ *   要求 O(1) 额外空间。
+ *
+ * <p>■ 输入输出（约束）
+ *   输入：int[] nums（0 ≤ len ≤ 100）、int val（0 ≤ val ≤ 100）
+ *   输出：int k（新长度）—— 判定只看前 k 个元素的多重集
+ *
+ * <p>■ 示例逐条
+ * <pre>
+ * nums=[3,2,2,3], val=3 → k=2，前 2 个是 [2,2]
+ * nums=[0,1,2,2,3,0,4,2], val=2 → k=5，前 5 个为 {0,0,1,3,4}
+ * nums=[1,2,3], val=9 → k=3（无等于 val 的）
+ * nums=[4,4,4], val=4 → k=0（全部等于 val）
+ * nums=[], val=1 → k=0
+ * nums=[1,2,3,1], val=1 → k=2（val 在首尾）
+ * </pre>
+ *
+ * <p>═════════════════════════════════════════════════════════════════════
+ *
+ * <p>【难度】Easy（页频 ★★★·热身）
+ * <p>【标签】数组 · 双指针 · 原地读写
+ * <p>【关联】P26（原地读写指针——只换判据）；P283（移动零）；P977
+ *
+ * <p>LCS 签名：removeElement(int[] nums, int val)。
  */
 public class P27RemoveElement {
 
-    // TODO: 实现 removeElement，返回移除后新长度 k
+    // TODO: 实现 27（二刷重做位——原实现见 git 历史）
     public int removeElement(int[] nums, int val) {
-        int slow = 0, fast = 0;
-        while (fast < nums.length) {
-            if (nums[fast] != val) {
-                nums[slow] = nums[fast];
-                slow++;
-            }
-            fast++;
-        }
-        return slow;
+        throw new UnsupportedOperationException("TODO: 待实现");
     }
 
     public static void main(String[] args) {
-        P27RemoveElement p27 = new P27RemoveElement();
+        P27RemoveElement solver = new P27RemoveElement();
 
-        // 示例 1：顺序无所谓，用多重集比较
-        assertRemoveElement(new int[]{2, 2}, new int[]{3, 2, 2, 3}, 3, p27, "Example 1");
-
-        // 示例 2：删掉全部 2 后剩 {0,1,3,0,4} —— 有两个 0，k=5
-        assertRemoveElement(new int[]{0, 0, 1, 3, 4}, new int[]{0, 1, 2, 2, 3, 0, 4, 2}, 2, p27, "Example 2");
-
-        // 无一个等于 val
-        assertRemoveElement(new int[]{1, 2, 3}, new int[]{1, 2, 3}, 9, p27, "None equals val");
-
-        // 全部等于 val
-        assertRemoveElement(new int[]{}, new int[]{4, 4, 4}, 4, p27, "All equal val");
-
-        // 空数组
-        assertRemoveElement(new int[]{}, new int[]{}, 1, p27, "Empty array");
-
-        // val 在首尾
-        assertRemoveElement(new int[]{2, 3}, new int[]{1, 2, 3, 1}, 1, p27, "Val at both ends");
-
-        System.out.println("All tests passed!");
+        run(solver, new int[]{3, 2, 2, 3}, 3, "官方例1 → k=2 [2,2]");
+        run(solver, new int[]{0, 1, 2, 2, 3, 0, 4, 2}, 2, "官方例2 → k=5 {0,0,1,3,4}");
+        run(solver, new int[]{1, 2, 3}, 9, "无等于 val → k=3");
+        run(solver, new int[]{4, 4, 4}, 4, "全等于 val → k=0");
+        run(solver, new int[]{}, 1, "空数组 → k=0");
+        run(solver, new int[]{1, 2, 3, 1}, 1, "val 在首尾 → k=2");
     }
 
-    /**
-     * 校验新长度 k 与前 k 个元素。因本题「顺序可改变」，
-     * 故把期望与实际前缀都排序后按多重集比较。
-     */
-    private static void assertRemoveElement(int[] expectedRemaining, int[] input, int val,
-                                            P27RemoveElement solver, String testName) {
-        int k = solver.removeElement(input, val);
-        int[] actualPrefix = Arrays.copyOf(input, k);
-        int[] expectedSorted = expectedRemaining.clone();
-        Arrays.sort(expectedSorted);
-        Arrays.sort(actualPrefix);
-        if (k != expectedRemaining.length || !Arrays.equals(expectedSorted, actualPrefix)) {
-            throw new AssertionError(String.format("[FAIL] %s: expected len=%d %s(乱序), but got len=%d %s",
-                testName, expectedRemaining.length, Arrays.toString(expectedSorted),
-                k, Arrays.toString(actualPrefix)));
+    // ---------- 测试辅助（提交 LeetCode 时删除） ----------
+
+    /** 独立暴力参考：过滤出所有 ≠val 的值（机制独立）。 */
+    private static int[] bruteForce(int[] nums, int val) {
+        int cnt = 0;
+        for (int v : nums) if (v != val) cnt++;
+        int[] out = new int[cnt];
+        int i = 0;
+        for (int v : nums) if (v != val) out[i++] = v;
+        return out;
+    }
+
+    private static void run(P27RemoveElement solver, int[] nums, int val, String label) {
+        try {
+            int[] wantVals = bruteForce(nums, val);              // 参考先算
+            int[] got = nums.clone();
+            int k = solver.removeElement(got, val);
+
+            // 顺序可改变：比较前 k 个元素的多重集
+            int[] gotPrefix = Arrays.copyOf(got, Math.min(k, got.length));
+            int[] wantSorted = wantVals.clone();
+            int[] gotSorted = gotPrefix.clone();
+            Arrays.sort(wantSorted);
+            Arrays.sort(gotSorted);
+            boolean ok = k == wantVals.length && Arrays.equals(wantSorted, gotSorted);
+
+            System.out.printf("[%s] %-30s | 参考=%d 实得=%d（k）%n",
+                    ok ? "PASS" : "FAIL", label, wantVals.length, k);
+            if (!ok) {
+                System.out.printf("       参考集=%s 实得集=%s%n",
+                        Arrays.toString(wantSorted), Arrays.toString(gotSorted));
+            }
+        } catch (UnsupportedOperationException e) {
+            System.out.printf("[FAIL] %-30s | TODO 未实现%n", label);
+        } catch (Exception e) {
+            System.out.printf("[FAIL] %-30s | 异常: %s%n", label, e);
         }
-        System.out.println("[PASS] " + testName);
     }
 }
