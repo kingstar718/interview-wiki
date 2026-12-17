@@ -33,9 +33,24 @@
  */
 public class P28ImplementStrStr {
 
-    // TODO: 实现 28（二刷重做位——原实现见 git 历史）
+    /** 你的实现（朴素双层：起点上界 i<=n-m 防越界（杀手哨兵实锤后修）；needle 空返 0 约定、haystack 空返 -1 拆开）。 */
     public int strStr(String haystack, String needle) {
-        throw new UnsupportedOperationException("TODO: 待实现");
+        if (haystack.length() == 0) return -1;
+        if (needle.length() == 0) return 0;
+        for (int i = 0; i <= haystack.length() - needle.length(); i++) {
+            int end = i;
+            for (int j = 0; j < needle.length(); j++) {
+                if (haystack.charAt(end) == needle.charAt(j)) {
+                    end++;
+                } else {
+                    break;
+                }
+                if (end - i == needle.length()) {
+                    return i;
+                }
+            }
+        }
+        return -1;
     }
 
     public static void main(String[] args) {
@@ -47,6 +62,7 @@ public class P28ImplementStrStr {
         run(solver, "a", "a", "单字符 → 0");
         run(solver, "abc", "abc", "全等 → 0");
         run(solver, "mississippi", "issip", "多次出现 → 4");
+        run(solver, "aaa", "aaaa", "needle 比主串长 → -1（越界杀手）");
     }
 
     // ---------- 测试辅助（提交 LeetCode 时删除） ----------
