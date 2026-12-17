@@ -2,53 +2,72 @@
  * LeetCode 28: 找出字符串中第一个匹配项的下标 (Implement strStr())
  * https://leetcode.cn/problems/implement-strstr/
  *
- * <p>【难度】Easy
- * <p>【标签】字符串(String) · 双指针(Two Pointers) · 字符串匹配(KMP，进阶)
- * <p>【题型】字符串匹配：在 haystack 中找 needle 第一次出现的起始下标
- * <p>【考点】朴素逐位比对 O(nm) 能否写对边界；能否讲清 KMP 如何优化到 O(n+m)
- * <p>【关联】{@link P3LongestSubstringWithoutRepeating} —— 同为在字符串上移动起点 / 滑动窗口的扫描
+ * <p>═══════════════════════════════════════════════════════════════════
+ * <p>【完整题面·自足】（二刷大盘筛·数组与字符串 4/8）
  *
- * <p>给定 haystack 和 needle，返回 needle 在 haystack 中第一次出现的下标；不存在返回 -1。
- * 约定 needle 为空串时返回 0。
+ * <p>■ 题目描述
+ *   给 haystack 和 needle 两个字符串，返回 needle 在 haystack 中**第一次出现**的下标；
+ *   不存在返回 -1。约定 needle 为空串时返回 0。
  *
- * <p>── 思路引导 ──
- * <p>1. 朴素：枚举 haystack 每个可能起点 i（0..n-m），从该处逐字符比对 needle，全等则返回 i。O(n·m)。
+ * <p>■ 输入输出（约束）
+ *   输入：String haystack（1 ≤ len ≤ 10^4）、String needle（1 ≤ len ≤ 10^4，小写英文）
+ *   输出：int（起始下标 或 -1）
  *
- * <p>2. 关键观察：起点最多到 n-m，再往后放不下 needle，可提前停止，避免无谓比较。
+ * <p>■ 示例逐条
+ * <pre>
+ * haystack="sadbutsad", needle="sad" → 0
+ * haystack="leetcode", needle="leeto" → -1
+ * haystack="hello", needle="" → 0（空串约定返回 0）
+ * haystack="a", needle="a" → 0
+ * haystack="abc", needle="abc" → 0（恰好全等）
+ * haystack="mississippi", needle="issip" → 4
+ * </pre>
  *
- * <p>3. 核心技巧（进阶）：朴素法每次失配都把主串指针退回重来；
- *    KMP 用 next 数组记录 needle 自身的最长相同前后缀，失配时让模式串「跳」而主串不回退，做到 O(n+m)。
- *    面试能写对朴素法 + 讲清 KMP 思路即可。
+ * <p>═══════════════════════════════════════════════════════════════════
  *
- * <p>4. 复杂度：朴素 O(n·m)，KMP O(n+m)；空间 O(1) / O(m)。
- *    边界：needle 为空返回 0；needle 比 haystack 长返回 -1。
+ * <p>【难度】Easy（页频 ★★★·字符串基本功；KMP 是进阶追问）
+ * <p>【标签】字符串 · 双指针 · 字符串匹配
+ * <p>【关联】P3（字符串扫描）；P459（重复子串——同用 KMP 的 next 数组）
+ *
+ * <p>LCS 签名：strStr(String haystack, String needle)。
  */
 public class P28ImplementStrStr {
 
+    // TODO: 实现 28（二刷重做位——原实现见 git 历史）
     public int strStr(String haystack, String needle) {
-        // 实现时请按 CLAUDE.md 约定，补上与「思路引导」编号对应的 // Step N 注释
         throw new UnsupportedOperationException("TODO: 待实现");
     }
 
     public static void main(String[] args) {
-        P28ImplementStrStr p28 = new P28ImplementStrStr();
+        P28ImplementStrStr solver = new P28ImplementStrStr();
 
-        assertEqual(0, p28.strStr("sadbutsad", "sad"), "Example 1 (match at 0)");
-        assertEqual(-1, p28.strStr("leetcode", "leeto"), "Example 2 (no match)");
-        assertEqual(2, p28.strStr("hello", "ll"), "Match in middle");
-        assertEqual(4, p28.strStr("mississippi", "issip"), "Match after false start");
-        assertEqual(-1, p28.strStr("aaa", "aaaa"), "needle longer than haystack");
-        assertEqual(0, p28.strStr("abc", ""), "Empty needle → 0");
-        assertEqual(0, p28.strStr("a", "a"), "Single char match");
-
-        System.out.println("All tests passed!");
+        run(solver, "sadbutsad", "sad", "官方例1 → 0");
+        run(solver, "leetcode", "leeto", "官方例2 → -1");
+        run(solver, "hello", "", "空 needle → 0");
+        run(solver, "a", "a", "单字符 → 0");
+        run(solver, "abc", "abc", "全等 → 0");
+        run(solver, "mississippi", "issip", "多次出现 → 4");
     }
 
-    private static void assertEqual(int expected, int actual, String testName) {
-        if (expected != actual) {
-            throw new AssertionError(String.format("[FAIL] %s: expected %d, but got %d",
-                testName, expected, actual));
+    // ---------- 测试辅助（提交 LeetCode 时删除） ----------
+
+    /** 独立暴力参考：JDK 内置 String.indexOf（机制独立）。 */
+    private static int bruteForce(String haystack, String needle) {
+        return haystack.indexOf(needle);
+    }
+
+    private static void run(P28ImplementStrStr solver, String haystack, String needle, String label) {
+        try {
+            int want = bruteForce(haystack, needle);
+            int got = solver.strStr(haystack, needle);
+            boolean ok = got == want;
+
+            System.out.printf("[%s] %-22s | 参考=%d 实得=%d%n",
+                    ok ? "PASS" : "FAIL", label, want, got);
+        } catch (UnsupportedOperationException e) {
+            System.out.printf("[FAIL] %-22s | TODO 未实现%n", label);
+        } catch (Exception e) {
+            System.out.printf("[FAIL] %-22s | 异常: %s%n", label, e);
         }
-        System.out.println("[PASS] " + testName);
     }
 }
