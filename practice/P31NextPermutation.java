@@ -31,8 +31,6 @@ import java.util.Arrays;
  *
  * <p>【难度】Medium（页频 ★★★·阿里）
  * <p>【标签】数组 · 双指针 · 数学
- * <p>【题型】字典序推进三步法：从右找第一个下降 i → 从右找第一个 > nums[i] 的 j 交换 → 翻转 i+1..末尾
- * <p>【考点】**尾后缀全降序**（为什么能保证——下降点右侧必是最大尾部）；"从右第一个大于"的取 j 正确性
  * <p>　　　　（重复元素时相等不算大于）；全降序回最小；翻转后缀 = 变最小（升序）
  * <p>【关联】P46/47（回溯章全排列——本题是"迭代版全排列递进"）；P556 下一个更大元素III（字符串版——未收）
  *
@@ -41,37 +39,12 @@ import java.util.Arrays;
 public class P31NextPermutation {
 
     /** 你的实现（三步法：右找降点→右找大者交换→翻转后缀最小化；i=-1 时整体翻转回最小）。 */
+    // TODO: 实现 31（二刷重做位——原实现见 git 历史）
     public void nextPermutation(int[] nums) {
-        int n = nums.length;
-        int i = n - 2;
-        while (i >= 0 && nums[i] >= nums[i + 1]) {
-            i--;
-        }
-        if (i >= 0) {
-            int j = n - 1;
-            while (nums[j] <= nums[i]) {
-                j--;
-            }
-            swap(nums, i, j);
-        }
-        reverse(nums, i + 1, n - 1);
+        throw new UnsupportedOperationException("TODO: 待实现");
     }
 
-    private void swap(int[] nums, int i, int j) {
-        int t = nums[i];
-        nums[i] = nums[j];
-        nums[j] = t;
-    }
-
-    private void reverse(int[] nums, int s, int e) {
-        while (s < e) {
-            swap(nums, s, e);
-            s++;
-            e--;
-        }
-    }
-
-    public static void main(String[] args) {
+public static void main(String[] args) {
         P31NextPermutation solver = new P31NextPermutation();
 
         run(solver, new int[]{1, 2, 3}, "官方例1 → [1,3,2]");
