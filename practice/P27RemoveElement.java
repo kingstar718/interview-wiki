@@ -36,9 +36,21 @@ import java.util.Arrays;
  */
 public class P27RemoveElement {
 
-    // TODO: 实现 27（二刷重做位——原实现见 git 历史）
+    /** 你的实现（原地读写指针：fast 起点 0、判据 !=val——26 模板换判据直迁；
+     *  "怎么这么简单"= 模板已入手的正常体感）。 */
     public int removeElement(int[] nums, int val) {
-        throw new UnsupportedOperationException("TODO: 待实现");
+        int l = nums.length;
+        if (l == 0) return 0;
+        int slow = 0;
+        int fast = 0;
+        while (fast < l) {
+            if (nums[fast] != val) {
+                nums[slow] = nums[fast];
+                slow++;
+            }
+            fast++;
+        }
+        return slow;
     }
 
     public static void main(String[] args) {
