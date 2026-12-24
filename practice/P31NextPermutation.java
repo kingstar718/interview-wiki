@@ -39,9 +39,39 @@ import java.util.Arrays;
 public class P31NextPermutation {
 
     /** 你的实现（三步法：右找降点→右找大者交换→翻转后缀最小化；i=-1 时整体翻转回最小）。 */
-    // TODO: 实现 31（二刷重做位——原实现见 git 历史）
+    /** 你的实现（三步法：下降点 i>=支 / 找 j<=支 / 翻转 i+1..n；
+     *   */
     public void nextPermutation(int[] nums) {
-        throw new UnsupportedOperationException("TODO: 待实现");
+        int n = nums.length - 1;
+        int i = n - 1;
+        while (i >= 0 && nums[i] >= nums[i + 1]) {
+            i--;
+        }
+        if (i < 0) {
+            reverse(nums, 0, n);
+            return;
+        }
+        int j = n;
+        while (nums[j] <= nums[i]) {
+            j--;
+        }
+        swap(nums, i, j);
+
+        reverse(nums, i + 1, n);
+    }
+
+    private void reverse(int[] nums, int l, int r) {
+        while (l < r) {
+            swap(nums, l, r);
+            l++;
+            r--;
+        }
+    }
+
+    private void swap(int[] nums, int i, int j) {
+        int t = nums[i];
+        nums[i] = nums[j];
+        nums[j] = t;
     }
 
 public static void main(String[] args) {
