@@ -27,41 +27,18 @@ import java.util.Arrays;
  *
  * <p>【难度】Medium（页频 ★★★·腾讯/字节）
  * <p>【标签】数组 · 矩阵 · 数学
- * <p>【题型】两步分解：转置（主对角线镜像）+ 每行水平翻转——顺时针 90° = 转置∘左右翻
- * <p>【考点】代数分解的正确性（顺旋 90°= (i,j)→(j, n-1-i)；转置 (i,j)→(j,i)；翻转 (j,i)→(j,n-1-i)）；
- * <p>　　　　转置只扫上三角（j=i+1 起，下三角重复交换会转回去）；**方阵限定**（非方阵没有此分解）
  * <p>【关联】P189 轮转数组（一维版三次反转——同一"分解成可逆操作"思想）；P54（矩阵组 2/4）；P240（矩阵组 4/4）
  *
  * <p>LCS 签名：rotate(int[][] matrix)。
  */
 public class P48RotateImage {
 
-    /** 你的实现（完全独立写出：mid 自增实现上三角转置 + 每行双指针对向翻转）。 */
+    // TODO: 实现 48（二刷重做位——原实现见 git 历史）
     public void rotate(int[][] matrix) {
-        int m = matrix.length;
-        int n = matrix[0].length;
-        int mid = 1;
-        for (int i = 0; i < m; i++) {
-            for (int j = mid; j < n; j++) {
-                int temp = matrix[i][j];
-                matrix[i][j] = matrix[j][i];
-                matrix[j][i] = temp;
-            }
-            mid++;
-        }
-        for (int i = 0; i < m; i++) {
-            int l = 0, r = n - 1;
-            while (l < r) {
-                int temp = matrix[i][l];
-                matrix[i][l] = matrix[i][r];
-                matrix[i][r] = temp;
-                l++;
-                r--;
-            }
-        }
+        throw new UnsupportedOperationException("TODO: 待实现");
     }
 
-    public static void main(String[] args) {
+public static void main(String[] args) {
         P48RotateImage solver = new P48RotateImage();
 
         run(solver, new int[][]{{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}, "3×3 官方例");
