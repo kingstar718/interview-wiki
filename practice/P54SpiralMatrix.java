@@ -31,8 +31,6 @@ import java.util.List;
  *
  * <p>【难度】Medium（页频 ★★★·字节）
  * <p>【标签】数组 · 矩阵 · 模拟
- * <p>【题型】四边界收缩模拟：上→右→下→左各扫一条边、扫完收缩对应边界，边界交叉即止
- * <p>【考点】**非方阵防重扫**（单行/单列残圈：下边扫前判 top<=bottom、左边扫前判 left<=right）；
  * <p>　　　　收缩时机（上边扫完 top++ 即收缩——右边的起点依赖它）
  * <p>【关联】P59 螺旋矩阵II（反向构造）；P48 旋转图像（矩阵组 3/4）；P240（矩阵组 4/4）
  *
@@ -40,39 +38,12 @@ import java.util.List;
  */
 public class P54SpiralMatrix {
 
-    /** 你的实现（四边界收缩：上→右→下→左各扫一条边扫完即收；下/左边带防重扫守卫）。 */
+    // TODO: 实现 54（二刷重做位——原实现见 git 历史）
     public List<Integer> spiralOrder(int[][] matrix) {
-        List<Integer> res = new ArrayList<>();
-        int m = matrix.length;
-        int n = matrix[0].length;
-        int left = 0, top = 0;
-        int bottom = m - 1, right = n - 1;
-        while (left <= right && top <= bottom) {
-            for (int i = left; i <= right; i++) {
-                res.add(matrix[top][i]);
-            }
-            top++;
-            for (int i = top; i <= bottom; i++) {
-                res.add(matrix[i][right]);
-            }
-            right--;
-            if (top <= bottom) {
-                for (int i = right; i >= left ; i--) {
-                    res.add(matrix[bottom][i]);
-                }
-            }
-            bottom--;
-            if (left <= right) {
-                for (int i = bottom; i >= top; i--) {
-                    res.add(matrix[i][left]);
-                }
-            }
-            left++;
-        }
-        return res;
+        throw new UnsupportedOperationException("TODO: 待实现");
     }
 
-    public static void main(String[] args) {
+public static void main(String[] args) {
         P54SpiralMatrix solver = new P54SpiralMatrix();
 
         run(solver, new int[][]{{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}, "3×3 标准 → [1,2,3,6,9,8,7,4,5]");
