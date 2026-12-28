@@ -33,9 +33,29 @@ import java.util.Arrays;
  */
 public class P48RotateImage {
 
-    // TODO: 实现 48（二刷重做位——原实现见 git 历史）
+    /** 你的实现（转置上三角+每行翻转两步分解；初版翻转 while(l<n) 中指针
+     *  相交后 l 越过 r 反复交换——已改 l<r；swap 四参版自纠过）。 */
     public void rotate(int[][] matrix) {
-        throw new UnsupportedOperationException("TODO: 待实现");
+        int n = matrix.length;
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                swap(matrix, i, j, j, i);
+            }
+        }
+        for (int i = 0; i < n; i++) {
+            int l = 0, r = n - 1;
+            while (l < r) {
+                swap(matrix, i, l, i, r);
+                l++;
+                r--;
+            }
+        }
+    }
+
+    private void swap(int[][] matrix, int i, int j, int m, int n) {
+        int temp = matrix[m][n];
+        matrix[m][n] = matrix[i][j];
+        matrix[i][j] = temp;
     }
 
 public static void main(String[] args) {
