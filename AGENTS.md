@@ -1,4 +1,4 @@
-# CLAUDE.md — interview-wiki
+# AGENTS.md — interview-wiki
 
 本项目是「后端工程师面大厂」知识库，使用 Zensical 静态生成。
 Markdown 即内容（`content/`），`python -m zensical build` 产出 `public/` 静态站点。
@@ -23,7 +23,7 @@ interview-wiki/
 │   ├── 英语学习/          # 学习方案/资源 + 词汇 + 技术读写听说 + 职场沟通/面试英语
 │   ├── AI提效/            # 第四域:用 AI 进开发流程 + 后端把 LLM 接进业务系统
 │   └── 软考系统架构师/    # 第五个域:软考高级备考(考试信息/重点分布/知识域/案例/论文)
-├── CLAUDE.md            # 本文件(Claude 项目指引)
+├── AGENTS.md            # 本文件(agent 项目指引)
 ├── CONTRIBUTING.md      # 内容规范(小节模板/整合规范/同步清单)
 ├── TODO.md              # 内容待办(领任务/登记缺口/完成归档)
 ├── README.md            # 仓库说明(GitHub 展示用)
