@@ -201,10 +201,11 @@ def pattern_one_liner(path):
 
 
 def render_index(groups, wl):
-    """整篇生成 content/算法题索引.md —— 三级结构:套路 → 技术词 → 题目。
+    """整篇生成 content/算法题索引.md —— 顶层目录页（逐级：索引 → 套路页 → 题目）。
 
-    这个文件里没有一个字节是原创信息:分组来自题解的 topics/techniques,
-    难度/频次/公司来自题解元数据行。所以它必须是生成物,不是手写件。
+    本页只列 14 个套路（链接到各套路页）。每个套路的技术词分组题目清单在
+    套路页内（scripts/gen_topic_lists.py 生成），这样知识图谱是树状：
+    索引 → 套路 → 题目，而不是索引直接挂所有题目。
     """
     total = len(list(problem_files()))
     order = ordered_patterns(wl)
@@ -213,10 +214,10 @@ def render_index(groups, wl):
         "",
         "> **本页由 `scripts/gen_topics.py` 生成，勿手编。** 改题解的 `topics:`/`techniques:`/元数据行后跑一次脚本即可。",
         ">",
-        "> 结构:**套路**(为什么这些题是同一类) → **题目**(技术词以标签形式标注)。一题可以横跨多个套路(如「接雨水」同时是数组、双指针、单调栈),各处指向的是同一份物理题解。",
+        "> 结构:**本页 = 套路目录**；点进套路页看该套路的题目清单（按技术词 `###` 分组，见 `scripts/gen_topic_lists.py`）。一题可以横跨多个套路(如「接雨水」同时是数组、双指针、单调栈),各处指向的是同一份物理题解。",
         ">",
         "> 频次:★★★★★ 几乎必考 / ★★★★ 高频 / ★★★ 常见 / ★★ 偶考。难度:🟢 易 / 🟡 中 / 🔴 难。",
-        "> 难度/频次/公司以**题解元数据行**为权威源,本页是它的视图。公司标注为大致倾向,以实际面试为准。",
+        "> 难度/频次/公司以**题解元数据行**为权威源。公司标注为大致倾向,以实际面试为准。",
         ">",
         "> 相关:[高频题目索引](高频题目索引.md)(按热度排序,跨套路)。",
         "> 总览:[算法总览](algorithms/算法总览.md)(框架思维 + 方法论)。",
@@ -225,49 +226,22 @@ def render_index(groups, wl):
         "## 怎么用这份索引",
         "",
         "1. **按套路刷,不按题号刷**。每个套路先做代表题建立模式,再横向扩展变式——套路页里「为什么这些题是同一个套路」才是主线。",
-        "2. **技术词以标签形式标注**在题目行尾(如 `#对撞指针`),同一个套路下的技术词彼此不可替代,搞混了就会硬套模板。",
+        "2. **技术词在套路页的「题目清单」里分组**（`### 技术词` 小节），同一个套路下的技术词彼此不可替代,搞混了就会硬套模板。",
         "3. **高频题(★★★★★)优先**,见 [高频算法题 Top 40](高频题目索引.md#a-高频算法题-top-40)。",
         "4. 每题留 Java 解 + 复杂度 + 一句变式;难题写关联题互链,`## 关联题` 是知识图谱的边。",
-        "5. **不知道从哪开始就别自己排顺序**,照 [刷题方案](algorithms/刷题方案.md) 走:一阶段按随想录顺序筑基 94 题(每章标了必刷/跳过),二阶段用 Hot100 验收。本页是「按套路查题」的视图,那页是「按什么顺序刷完」的执行手册。",
+        "5. **不知道从哪开始就别自己排顺序**,照 [刷题方案](algorithms/刷题方案.md) 走:一阶段按随想录顺序筑基 94 题(每章标了必刷/跳过),二阶段用 Hot100 验收。本页是「按套路查题」的总目录,那页是「按什么顺序刷完」的执行手册。",
         "",
-        "## 套路速查",
+        "## 套路目录",
         "",
-        f"共 {len(wl)} 个套路、{total} 篇题解。",
+        f"共 {len(wl)} 个套路、{total} 篇题解。点套路名进套路页（题目清单 + 为什么）。",
         "",
-        "| 套路 | 题数 |",
-        "|---|---|",
     ]
-    # 技术词不再作为单独层级展示,改为行内标签 `#技术词` 附在题目行尾。
-    # 速查表简化:只保留套路名和题数。
     for name in order:
         g = groups[name]
         cnt = len({e[1] for items in g.values() for e in items})
-        out.append(f"| [{name}](algorithms/{name}.md) | {cnt} |")
+        out.append(f"- [{name}](algorithms/{name}.md) — {cnt} 题")
     out.append("")
-    out.append("---")
-
-    for name in order:
-        g = groups[name]
-        out += ["", f"## {name}", ""]
-        one = pattern_one_liner(os.path.join(ALGORITHMS, name + ".md"))
-        if one:
-            out += [f"> {one}", "", f"详解见 [{name}](algorithms/{name}.md)。", ""]
-        for t in wl[name]:
-            items = g.get(t)
-            if not items:
-                continue
-            for _k, base, title in items:
-                stem = os.path.splitext(base)[0]
-                meta = solution_meta(os.path.join(PROBLEMS, base))
-                tail = ""
-                if meta:
-                    stars, diff, comps = meta
-                    parts = [x for x in (diff, stars, "/".join(comps)) if x]
-                    tail = " · " + " · ".join(parts)
-                out.append(f"- [{title}](algorithms/problems/{base}){tail}  `#{t}`")
-            out.append("")
     return "\n".join(out).rstrip() + "\n"
-
 
 
 def collect_groups(pattern_names):
